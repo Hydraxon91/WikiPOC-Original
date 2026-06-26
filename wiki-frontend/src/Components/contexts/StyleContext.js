@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useState } from 'react';
-
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { fetchCurrentStyles, updateStyles } from '../../Api/wikiApi';
 const StyleContext = createContext();
 
 export const StyleProvider = ({ children }) => {
   const [styles, setStyles] = useState({
-    logo: '/img/logo.png',
+    logo: 'logo_pfp.png',
     wikiName: 'Your Wiki',
     bodyColor: '#507ced',
     articleRightColor: '#3c5fb8',
@@ -12,14 +12,16 @@ export const StyleProvider = ({ children }) => {
     articleColor: '#526cad',
     footerListLinkTextColor: '#1d305e',
     footerListTextColor: '#233a71',
+    fontFamily: 'Arial, sans-serif'
   });
 
-  const updateStyles = (newStyles) => {
-    setStyles((prevStyles) => ({ ...prevStyles, ...newStyles }));
-  };
+
+  useEffect(() => {
+    fetchCurrentStyles(setStyles);
+  }, []);
 
   return (
-    <StyleContext.Provider value={{ styles, updateStyles }}>
+    <StyleContext.Provider value={{ styles, updateStyles, setStyles }}>
       {children}
     </StyleContext.Provider>
   );

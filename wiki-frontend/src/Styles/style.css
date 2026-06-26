@@ -64,7 +64,7 @@ sub {
 }
 img {
 	border: 0;
-	max-width: 100%;
+	/* max-width: 100%; */
 }
 svg:not(:root) {
 	overflow: hidden;
@@ -267,13 +267,14 @@ h1, h2, h3, h4, h5, h6 {
 	padding-bottom: 0.17em;
 }
 .article h1 {
-	font-family: 'Linux Libertine','Georgia','Times',serif;
+	/* font-family: 'Linux Libertine','Georgia','Times',serif; */
 	border-bottom: 1px solid #a2a9b1;
 }
 .article h2 {
 	font-size: 1.6em;
 	margin: 0.5em 0 0.5em 0;
-	font-family: 'Linux Libertine','Georgia','Times',serif;
+	/* font-family: 'Linux Libertine','Georgia','Times',serif; */
+	font-weight: bold;
 	border-bottom: 1px solid #a2a9b1;
 	line-height: 1.4em;
 	padding-bottom: 0em;
@@ -317,15 +318,14 @@ a:hover {
 }
 .sidebar {
 	float: left;
-	width: 9em;
-	padding: 2em 1em 1em 1em;
+	width: 10em;
+	padding: 0em 1em 1em 1em;
 	position: absolute;
 }
 .sidebar h3 {
 	font-size: 0.75em;
 	color: #252525;
 	font-weight: bolder;
-	margin: 0.5em 0 0 0;
 	padding: 0.25em 0;
 	cursor: default;
 	border: 0;
@@ -333,7 +333,7 @@ a:hover {
 }
 .sidebar a{
 	color: #1d305e;
-	font-weight: bold;
+	
 }
 .sidebar li {
 	line-height: 1.125em;
@@ -355,7 +355,10 @@ div.articleRight {
 	font-size: 94%;
 	margin: 0 0 5px 15px;
 	text-align: left;
+	margin-bottom:2vh;
+	max-width: 200px;
 }
+
 div.articleRightInner {
 	border: 1px solid #c8ccd1;
 	padding: 3px;
@@ -367,7 +370,11 @@ div.articleRightInner {
 .logo {
 	margin-bottom: 20px;
 }
+.logo img{
+	max-width: 100%;
+}
 .navigation {
+	margin-top: 1rem;
 	padding: 0.15em 0 0 0.45em;
 }
 .mainsection {
@@ -458,7 +465,8 @@ div.articleRightInner {
 	line-height: 0;
 }
 .article {
-	padding: 1.25em 1.5em 1.5em 1.5em;
+	/* padding: 1.25em 1.5em 1.5em 1.5em; */
+	margin-top: 1.5rem;
 	border-left: 1px solid #f3f3f3;
 	border-right: 1px solid #f3f3f3;
 	background: #526cad;
@@ -467,7 +475,7 @@ div.articleRightInner {
 	border-top: 1px solid #f3f3f3;
 	border-bottom: 1px solid #f3f3f3;
 	height: fit-content;
-	width: 80%;
+	width: 98%;
 }
 .article p {
 	line-height: inherit;
@@ -598,6 +606,20 @@ span.user {
 	margin-left: 1em;
 }
 
+.logout-button {
+	/* font-family: 'Linux Libertine','Georgia','Times',serif; */
+	word-wrap: break-word;
+	background: none;
+	border: none;
+	font-weight: bold;
+	color: #1d305e;
+	cursor: pointer;
+	padding-left: 0vw;
+  }
+.logout-button:hover{
+	text-decoration: underline;
+
+  }
 .inputField {
 	width: 100%;
 	height: auto;
@@ -624,6 +646,7 @@ span.user {
 	font-weight: bold;
   	color: red;
 }
+  
 @media screen and (max-width: 850px) {
 	#searchInput {
 		width: 110px;
